@@ -2,7 +2,7 @@ name: Build and publish image
 
 on:
   push:
-    branches: [main]
+    branches: [cfa-reset-smoke-1130]
 
 permissions:
   contents: read
@@ -37,4 +37,3 @@ jobs:
           push: true
           tags: |
             ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:sha-${{ github.sha }}
-            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
