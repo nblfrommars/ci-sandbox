@@ -1,0 +1,8 @@
+node_modules
+.testgen-*
+dist
+playwright-report
+test-results
+e2e
+tests
+.git
