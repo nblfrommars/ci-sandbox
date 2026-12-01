@@ -2,8 +2,7 @@ name: Build and publish image
 
 on:
   push:
-    branches: [main]
-
+    branches: [main, cfa-fix-smoke-1201, "ai/fix-*"]
 permissions:
   contents: read
   packages: write
@@ -37,4 +36,3 @@ jobs:
           push: true
           tags: |
             ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:sha-${{ github.sha }}
-            ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
