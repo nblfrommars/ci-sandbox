@@ -29,7 +29,7 @@ function App() {
         >
           Count is {count}
         </button>
-        <button type="button" onClick={() => setCount(2)}>Reset</button>
+        <button type="button" onClick={() => setCount(0)}>Reset</button>
       </section>
 
       <div className="ticks"></div>
