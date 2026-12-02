@@ -1,0 +1,15 @@
+name: ci-sandbox-production
+
+services:
+  ci-sandbox:
+    image: ${CI_SANDBOX_IMAGE:?set CI_SANDBOX_IMAGE to the approved GHCR digest}
+    pull_policy: never
+    ports:
+      - "127.0.0.1:5174:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/api/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
