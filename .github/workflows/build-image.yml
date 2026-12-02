@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - cfa-backend-draft-smoke-1202
       - 'ai/fix-*'
 
 permissions:
