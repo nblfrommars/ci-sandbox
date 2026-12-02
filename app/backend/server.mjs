@@ -1,7 +1,7 @@
 import http from 'node:http';
 
 const port = Number(process.env.BACKEND_PORT ?? 3000);
-const startupFailure = true;
+const startupFailure = false;
 
 if (startupFailure) {
   throw new Error('Configured backend startup failure at app/backend/server.mjs:7');
