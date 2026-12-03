@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - cfa-api-staging-smoke
       - 'ai/fix-*'
 
 permissions:
