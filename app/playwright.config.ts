@@ -1,5 +1,10 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const backendPort = process.env.PLAYWRIGHT_BACKEND_PORT ?? "3101";
+const frontendPort = process.env.PLAYWRIGHT_FRONTEND_PORT ?? "4173";
+const frontendUrl = `http://127.0.0.1:${frontendPort}`;
+const stagingUrl = process.env.PLAYWRIGHT_BASE_URL;
+
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
@@ -17,7 +22,7 @@ export default defineConfig({
   /* list: in từng test ra log của job (đầu vào cho hệ thống AI); html: báo cáo trong artifact */
   reporter: [["list"], ["html"]],
   use: {
-    baseURL: "http://localhost:5173",
+    baseURL: stagingUrl ?? frontendUrl,
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: "on-first-retry",
@@ -31,10 +36,17 @@ export default defineConfig({
     },
   ],
 
-  /* Tự bật app Vite trước khi chạy test */
-  webServer: {
-    command: "npm run dev",
-    url: "http://localhost:5173",
-    reuseExistingServer: true,
-  },
+  /* Chạy cả backend và Vite trong CI. Dùng phiên staging đã deploy khi có URL bên ngoài. */
+  webServer: stagingUrl ? undefined : [
+    {
+      command: "node backend/server.mjs",
+      url: `http://127.0.0.1:${backendPort}/health`,
+      env: { BACKEND_PORT: backendPort },
+    },
+    {
+      command: `npm run dev -- --host 127.0.0.1 --port ${frontendPort} --strictPort`,
+      url: `${frontendUrl}/api/health`,
+      env: { BACKEND_PORT: backendPort },
+    },
+  ],
 });

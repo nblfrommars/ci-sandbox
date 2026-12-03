@@ -7,10 +7,22 @@ if (startupFailure) {
   throw new Error('Configured backend startup failure at app/backend/server.mjs:7');
 }
 
+const workItems = [
+  { id: 'review-build', title: 'Review the latest build' },
+  { id: 'check-staging', title: 'Check staging health' },
+  { id: 'review-test', title: 'Review Playwright results' },
+];
+
 const server = http.createServer((request, response) => {
   if (request.url === '/health' && request.method === 'GET') {
     response.writeHead(200, { 'content-type': 'application/json' });
     response.end(JSON.stringify({ status: 'healthy', service: 'ci-sandbox-backend' }));
+    return;
+  }
+
+  if (request.url === '/work-items' && request.method === 'GET') {
+    response.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' });
+    response.end(JSON.stringify(workItems));
     return;
   }
 

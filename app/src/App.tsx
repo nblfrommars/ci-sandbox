@@ -2,6 +2,7 @@ import { useState } from 'react'
 import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
+import WorkItems from './WorkItems'
 import './App.css'
 
 function App() {
@@ -32,6 +33,8 @@ function App() {
       </section>
 
       <div className="ticks"></div>
+
+      <WorkItems />
 
       <section id="next-steps">
         <div id="docs">
