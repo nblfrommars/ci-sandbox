@@ -33,6 +33,7 @@ function App() {
         <button
           type="button"
           className="counter"
+          data-testid="counter-reset-button"
           disabled={count === 0}
           onClick={() => setCount(0)}
         >
