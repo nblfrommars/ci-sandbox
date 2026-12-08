@@ -3,6 +3,7 @@ import heroImg from "./assets/hero.png";
 import reactLogo from "./assets/react.svg";
 import viteLogo from "./assets/vite.svg";
 import WorkItems from "./WorkItems";
+import CounterAddFiveButton from "./CounterAddFiveButton";
 import "./App.css";
 
 function App() {
@@ -39,6 +40,9 @@ function App() {
         >
           Reset counter
         </button>
+        <CounterAddFiveButton
+          onAddFive={() => setCount((count) => count + 5)}
+        />
       </section>
 
       <div className="ticks"></div>
