@@ -3,6 +3,7 @@ import heroImg from "./assets/hero.png";
 import reactLogo from "./assets/react.svg";
 import viteLogo from "./assets/vite.svg";
 import WorkItems from "./WorkItems";
+import DemoNotes from "./DemoNotes";
 import CounterAddThreeButton from "./CounterAddThreeButton";
 import "./App.css";
 
@@ -48,6 +49,7 @@ function App() {
       <div className="ticks"></div>
 
       <WorkItems />
+      <DemoNotes />
 
       <section id="next-steps">
         <div id="docs">

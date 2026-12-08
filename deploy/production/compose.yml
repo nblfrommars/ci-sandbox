@@ -7,6 +7,10 @@ services:
     ports:
       - "127.0.0.1:5174:80"
     restart: unless-stopped
+    env_file:
+      - path: ./.env.mongodb.local
+        required: false
+        format: raw
     healthcheck:
       test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/api/health"]
       interval: 5s

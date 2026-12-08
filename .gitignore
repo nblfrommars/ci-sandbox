@@ -1,2 +1,3 @@
 app/.testgen-*/
 app/test-results/
+deploy/production/.env.mongodb.local

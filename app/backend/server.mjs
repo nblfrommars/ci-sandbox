@@ -1,4 +1,5 @@
 import http from 'node:http';
+import { handleDemoNotes } from './demo-notes.mjs';
 
 const port = Number(process.env.BACKEND_PORT ?? 3000);
 const startupFailure = false;
@@ -23,6 +24,11 @@ const server = http.createServer((request, response) => {
   if (request.url === '/work-items' && request.method === 'GET') {
     response.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' });
     response.end(JSON.stringify(workItems));
+    return;
+  }
+
+  if (request.url === '/demo-notes') {
+    void handleDemoNotes(request, response);
     return;
   }
 
