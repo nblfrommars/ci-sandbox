@@ -35,6 +35,16 @@ function App() {
         <button
           type="button"
           className="counter"
+          disabled={count === 0}
+          onClick={() =>
+            setCount((currentCount) => Math.max(0, currentCount - 1))
+          }
+        >
+          Giảm 1
+        </button>
+        <button
+          type="button"
+          className="counter"
           data-testid="counter-reset-button"
           disabled={count === 0}
           onClick={() => setCount(0)}
