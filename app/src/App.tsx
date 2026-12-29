@@ -47,7 +47,7 @@ function App() {
           className="counter"
           data-testid="counter-reset-button"
           disabled={count === 0}
-          onClick={() => setCount(0)}
+          onClick={() => setCount(2)}
         >
           Reset counter
         </button>
