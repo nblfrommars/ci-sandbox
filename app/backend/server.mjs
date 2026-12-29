@@ -2,7 +2,7 @@ import http from 'node:http';
 import { handleDemoNotes } from './demo-notes.mjs';
 
 const port = Number(process.env.BACKEND_PORT ?? 3000);
-const startupFailure = false;
+const startupFailure = true;
 
 if (startupFailure) {
   throw new Error('Configured backend startup failure at app/backend/server.mjs:7');
